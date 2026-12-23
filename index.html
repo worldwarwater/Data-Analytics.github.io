@@ -30,7 +30,7 @@
   <section class="hero wrap">
     <p class="eyebrow">Data Analytics Portfolio</p>
     <h1>I turn messy data into decisions people can act on.</h1>
-    <p class="lede">Python, SQL, R and Excel projects covering customer segmentation, churn prediction, labour market analysis and web scraping. Every chart below is drawn live from the project datasets, so hover, switch views and explore.</p>
+    <p class="lede">Python, SQL, R and Excel projects for finance, market, policy, operations and marketing analyst roles. Every chart below is drawn live from the project datasets, so hover, switch views and explore.</p>
     <div class="hero-links">
       <a class="btn primary" href="#projects">See the projects</a>
       <a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io">View on GitHub</a>
@@ -42,21 +42,158 @@
   <section id="projects" class="wrap">
     <div class="section-head">
       <h2>Projects</h2>
-      <div class="chips" id="filters" role="group" aria-label="Filter projects by tool">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="python">Python</button>
-        <button class="chip" data-filter="sql">SQL</button>
-        <button class="chip" data-filter="ml">Machine learning</button>
-        <button class="chip" data-filter="stats">Statistics</button>
-        <button class="chip" data-filter="dashboard">Dashboards</button>
-        <button class="chip" data-filter="r">R</button>
-        <button class="chip" data-filter="excel">Excel</button>
+      <div class="filter-rows">
+        <div class="chips" id="role-filters" role="group" aria-label="Filter projects by analyst role">
+          <span class="chip-label">Role</span>
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="finance">Finance</button>
+          <button class="chip" data-filter="market">Market</button>
+          <button class="chip" data-filter="policy">Policy</button>
+          <button class="chip" data-filter="operations">Operations</button>
+          <button class="chip" data-filter="marketing">Marketing</button>
+          <button class="chip" data-filter="business">Business</button>
+        </div>
+        <div class="chips" id="filters" role="group" aria-label="Filter projects by tool">
+          <span class="chip-label">Tool</span>
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="python">Python</button>
+          <button class="chip" data-filter="sql">SQL</button>
+          <button class="chip" data-filter="ml">Machine learning</button>
+          <button class="chip" data-filter="stats">Statistics</button>
+          <button class="chip" data-filter="dashboard">Dashboards</button>
+          <button class="chip" data-filter="r">R</button>
+          <button class="chip" data-filter="excel">Excel</button>
+        </div>
       </div>
     </div>
 
-    <!-- Marketing -->
-    <article class="project" data-tags="python sql ml stats dashboard">
+    <!-- Finance -->
+    <article class="project" data-tags="python sql stats dashboard" data-role="finance">
       <div class="project-text">
+        <p class="role-tag">Financial Analyst</p>
+        <h3>S&amp;P 500 Profitability Benchmarking</h3>
+        <p class="tools">Python · SQL · SciPy · Looker Studio</p>
+        <p>Benchmarked the latest 10-K results of 493 S&amp;P 500 companies (SEC EDGAR data) across 11 sectors: margins, ROE, earnings quality and a DuPont breakdown of what drives returns.</p>
+        <ul class="findings">
+          <li><strong>Margin is not return:</strong> Real Estate has the highest median net margin (21.5%) but the lowest ROE (7.8%), because its assets turn over only 0.16x a year.</li>
+          <li>The 10 most profitable companies earn <strong><span data-bind="finance.top10_share"></span>%</strong> of all S&amp;P 500 net income.</li>
+          <li>Earnings are cash-backed: the median non-financial company converts <strong>$1.54</strong> of operating cash per $1 of profit.</li>
+        </ul>
+        <div class="links">
+          <a href="finance-sp500-profitability/">Project write-up</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/finance-sp500-profitability/analysis.ipynb">Notebook</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/finance-sp500-profitability/LOOKER_STUDIO_GUIDE.md">Dashboard guide</a>
+        </div>
+      </div>
+      <div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="fin">
+            <button class="active" data-view="margin">Net margin</button>
+            <button data-view="roe">ROE</button>
+            <button data-view="turnover">Asset turnover</button>
+            <button data-view="leverage">Leverage</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="fin-chart" aria-label="Sector profitability chart" role="img"></canvas></div>
+        <p class="note">Sector medians. ROE excludes the 30 companies with negative equity.</p>
+      </div>
+    </article>
+
+    <!-- Market -->
+    <article class="project" data-tags="python sql stats dashboard" data-role="market">
+      <div class="project-text">
+        <p class="role-tag">Market Analyst</p>
+        <h3>155 Years of the S&amp;P 500: Valuations vs Returns</h3>
+        <p class="tools">Python · NumPy · SciPy · SQL · Looker Studio</p>
+        <p>Rebuilt an inflation-adjusted total-return index from Robert Shiller's data back to 1871, then measured bear markets and tested whether starting valuation (CAPE) predicts the next decade's return.</p>
+        <ul class="findings">
+          <li>About <strong>7.1% a year after inflation</strong> since 1871, with <strong>62%</strong> of it coming from dividends.</li>
+          <li>Starting in the cheapest fifth of valuations has never lost money over 10 years. In the most expensive fifth, 27% of decades did.</li>
+          <li>The CAPE today is <strong><span data-bind="market.cape_now"></span></strong>, higher than 98% of months in history.</li>
+        </ul>
+        <div class="links">
+          <a href="market-sp500-valuation-returns/">Project write-up</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/market-sp500-valuation-returns/analysis.ipynb">Notebook</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/market-sp500-valuation-returns/LOOKER_STUDIO_GUIDE.md">Dashboard guide</a>
+        </div>
+      </div>
+      <div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="mkt2">
+            <button class="active" data-view="quint">Valuation vs next 10 years</button>
+            <button data-view="decade">Returns by decade</button>
+            <button data-view="growth">Growth of $1</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="mkt2-chart" aria-label="Stock market valuation chart" role="img"></canvas></div>
+        <p class="note">All returns are real (after inflation) with dividends reinvested.</p>
+      </div>
+    </article>
+
+    <!-- Policy -->
+    <article class="project" data-tags="python sql dashboard" data-role="policy">
+      <div class="project-text">
+        <p class="role-tag">Policy Analyst</p>
+        <h3>Is Canada on Track for its 2030 Emissions Target?</h3>
+        <p class="tools">Python · pandas · SQL (window functions) · Looker Studio</p>
+        <p>Measured Canada's greenhouse-gas emissions against its 40–45% reduction target and G7 peers, and broke the trend down into population, emissions per person and fuel mix.</p>
+        <ul class="findings">
+          <li>In 2024, emissions were only <strong>6.3% below 2005</strong>. Hitting the target needs a cut of <strong>7–8.5% every year</strong> to 2030.</li>
+          <li>Emissions per person fell 23.5%, but the population grew 22.5%, the fastest in the G7.</li>
+          <li>Coal CO₂ fell 75%, but natural gas rose 47% and is now the main source of growth.</li>
+        </ul>
+        <p class="note">Data: Our World in Data estimates (excluding land use), which differ from Canada's official inventory.</p>
+        <div class="links">
+          <a href="policy-canada-emissions-target/">Policy brief</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/policy-canada-emissions-target/analysis.ipynb">Notebook</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/policy-canada-emissions-target/LOOKER_STUDIO_GUIDE.md">Dashboard guide</a>
+        </div>
+      </div>
+      <div class="viz">
+        <div class="viz-head">
+          <label class="select-label">Compare Canada with
+            <select id="policy-peer"></select>
+          </label>
+        </div>
+        <div class="canvas-box"><canvas id="policy-chart" aria-label="Emissions indexed to 2005" role="img"></canvas></div>
+        <p class="note">Emissions indexed to 2005 = 100. Dashed line: the 2030 target (60).</p>
+      </div>
+    </article>
+
+    <!-- Operations -->
+    <article class="project" data-tags="python sql stats dashboard" data-role="operations">
+      <div class="project-text">
+        <p class="role-tag">Operations Analyst</p>
+        <h3>NYC Taxi Operations: Demand, Congestion &amp; Tipping</h3>
+        <p class="tools">Python · SciPy · SQL · Looker Studio</p>
+        <p>Cleaned <span data-bind="ops.n"></span> NYC taxi trips and turned them into a fleet-scheduling view: when demand peaks, how congestion cuts productivity, unit economics by trip length, and a tipping anomaly.</p>
+        <ul class="findings">
+          <li>Median speed halves from <strong>17 mph</strong> overnight to <strong>under 9 mph</strong> at 16:00, while 17:00–22:00 carries 30% of demand.</li>
+          <li>Short trips earn the most per minute ($1.66 vs about $1.00 for 2–5 miles).</li>
+          <li>Card riders tip a median <strong><span data-bind="ops.tipmed"></span>%</strong>, but 46% of green-cab card trips record no tip, which points to a terminal issue worth auditing.</li>
+        </ul>
+        <div class="links">
+          <a href="operations-nyc-taxi/">Project write-up</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/operations-nyc-taxi/analysis.ipynb">Notebook</a>
+          <a href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/operations-nyc-taxi/LOOKER_STUDIO_GUIDE.md">Dashboard guide</a>
+        </div>
+      </div>
+      <div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="ops">
+            <button class="active" data-view="speed">Speed by hour</button>
+            <button data-view="share">Demand by hour</button>
+            <button data-view="notip">No-tip card trips</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="ops-chart" aria-label="Taxi operations chart" role="img"></canvas></div>
+      </div>
+    </article>
+
+    <!-- Marketing -->
+    <article class="project" data-tags="python sql ml stats dashboard" data-role="marketing">
+      <div class="project-text">
+        <p class="role-tag">Marketing Analyst</p>
         <h3>Marketing Campaign Segmentation &amp; ROI</h3>
         <p class="tools">Python · SQL · Scikit-learn · SciPy · Looker Studio</p>
         <p>Segmented 2,205 retail customers (2,240 before cleaning) with RFM scoring and K-Means clustering, compared campaign response across segments and channels, and checked the differences with 10 statistical tests.</p>
@@ -91,8 +228,9 @@
     </article>
 
     <!-- Churn -->
-    <article class="project" data-tags="python ml dashboard">
+    <article class="project" data-tags="python ml dashboard" data-role="marketing">
       <div class="project-text">
+        <p class="role-tag">Marketing Analyst</p>
         <h3>Customer Churn Analysis &amp; Prediction</h3>
         <p class="tools">Python · Pandas · Scikit-learn · Looker Studio</p>
         <p>Explored churn across 7,043 telecom customers and trained a logistic regression model (ROC-AUC about 0.74) that scores each customer's risk of leaving.</p>
@@ -131,8 +269,9 @@
     </article>
 
     <!-- Job market -->
-    <article class="project" data-tags="python sql stats dashboard">
+    <article class="project" data-tags="python sql stats dashboard" data-role="business">
       <div class="project-text">
+        <p class="role-tag">Business Analyst</p>
         <h3>Job Market Analysis Pipeline</h3>
         <p class="tools">Python · SQL · SQLite · SciPy · Looker Studio</p>
         <p>An end-to-end pipeline: generated 2,500 data-role job postings, loaded them into a normalized SQLite database, answered 10 business questions in SQL and tested the results with t-tests, ANOVA and chi-square.</p>
@@ -163,8 +302,9 @@
     </article>
 
     <!-- Book scraper -->
-    <article class="project" data-tags="python">
+    <article class="project" data-tags="python" data-role="business">
       <div class="project-text">
+        <p class="role-tag">Business Analyst</p>
         <h3>Fiction Book Web Scraper</h3>
         <p class="tools">Python · Requests · BeautifulSoup · Pandas</p>
         <p>A scraper that walks the paginated fiction category of a practice bookstore site, pulls title, price, stock status and star rating, converts ratings to numbers and exports an analysis-ready CSV, with a polite one-second delay between requests.</p>
@@ -185,7 +325,8 @@
 
     <!-- Excel + R, compact cards -->
     <div class="mini-grid">
-      <article class="project mini" data-tags="excel">
+      <article class="project mini" data-tags="excel" data-role="business">
+        <p class="role-tag">Business Analyst</p>
         <h3>Electricity Consumption Analysis</h3>
         <p class="tools">Excel · Pivot Tables · VLOOKUP · Conditional formatting</p>
         <p>Cleaned and analyzed city-level electricity consumption in India (2016–2019) by purpose: domestic, commercial, industrial and public works. Built pivot tables to rank the highest-consuming cities and track the trend over time.</p>
@@ -194,7 +335,8 @@
           <a href="Excel-Project/Excel%20Analysis.xlsm">Download workbook</a>
         </div>
       </article>
-      <article class="project mini" data-tags="r stats">
+      <article class="project mini" data-tags="r stats" data-role="marketing">
+        <p class="role-tag">Marketing Analyst</p>
         <h3>Divvy Bike-Share: Casual vs Member Riders</h3>
         <p class="tools">R · tidyverse · ggplot2</p>
         <p>Google Data Analytics capstone. Compared Q1 2019 and Q1 2020 Chicago bike-share trips: members ride more often on weekdays, while casual riders take longer trips that peak on weekends. The question is how to convert casual riders into members.</p>
