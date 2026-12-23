@@ -2,6 +2,7 @@
   'use strict';
   var D = window.PORTFOLIO_DATA;
   var charts = {};
+  function el(id) { return document.getElementById(id); }
 
   function css(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -29,11 +30,11 @@
   var total = D.churn.n + D.jobs.n + D.marketing.n + D.books.n + D.finance.n + D.ops.n + D.market.n + D.policy.n;
   var stats = [
     [total.toLocaleString(), 'records analyzed across projects'],
-    [String(document.querySelectorAll('.project').length), 'end-to-end projects'],
+    ['10', 'end-to-end projects'],
     ['3', 'live Looker Studio dashboards'],
     ['6', 'analyst roles, from finance to operations']
   ];
-  document.getElementById('hero-stats').innerHTML = stats.map(function (s) {
+  if (el('hero-stats')) el('hero-stats').innerHTML = stats.map(function (s) {
     return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>';
   }).join('');
 
@@ -47,14 +48,13 @@
   var active = { role: 'all', tool: 'all' };
   function applyFilters() {
     var shown = 0;
-    document.querySelectorAll('.project').forEach(function (p) {
-      var okTool = active.tool === 'all' || p.getAttribute('data-tags').split(' ').indexOf(active.tool) !== -1;
+    document.querySelectorAll('.card[data-role]').forEach(function (p) {
+      var okTool = active.tool === 'all' || (p.getAttribute('data-tags') || '').split(' ').indexOf(active.tool) !== -1;
       var okRole = active.role === 'all' || p.getAttribute('data-role') === active.role;
       p.hidden = !(okTool && okRole);
       if (!p.hidden) shown++;
     });
-    document.getElementById('empty-msg').hidden = shown > 0;
-    Object.keys(charts).forEach(function (k) { charts[k].chart && charts[k].chart.resize(); });
+    if (el('empty-msg')) el('empty-msg').hidden = shown > 0;
   }
   [['role-filters', 'role'], ['filters', 'tool']].forEach(function (g) {
     var chips = document.querySelectorAll('#' + g[0] + ' .chip');
@@ -127,7 +127,8 @@
     entry.canvasId = canvasId;
     entry.configFn = configFn;
     if (entry.chart) entry.chart.destroy();
-    entry.chart = new Chart(document.getElementById(canvasId), configFn());
+    if (!el(canvasId)) return;
+    entry.chart = new Chart(el(canvasId), configFn());
   }
   function redrawAll() {
     Object.keys(charts).forEach(function (k) { render(k, charts[k].canvasId, charts[k].configFn); });
@@ -205,7 +206,7 @@
       if (parseFloat(r[2]) < 0.001) r[2] = '&lt; 0.001'; else r[2] = String(Math.round(parseFloat(r[2]) * 1000) / 1000);
       return '<tr>' + r.map(function (c, i) { return '<td>' + (i === 2 ? c : c.replace(/[<>&]/g, '')) + '</td>'; }).join('') + '</tr>';
     }).join('') + '</tbody>';
-  document.getElementById('mkt-tests').innerHTML = tbl;
+  if (el('mkt-tests')) el('mkt-tests').innerHTML = tbl;
 
   // ---------- Churn ----------
   var C = D.churn;
@@ -220,8 +221,10 @@
       plugins: [refLine(C.rate)]
     });
   }
-  dimSel.addEventListener('change', function () { render('churn', 'churn-chart', churnChart); });
-  render('churn', 'churn-chart', churnChart);
+  if (dimSel) {
+    dimSel.addEventListener('change', function () { render('churn', 'churn-chart', churnChart); });
+    render('churn', 'churn-chart', churnChart);
+  }
 
   var slider = document.getElementById('mtm-slider');
   function calc() {
@@ -232,8 +235,7 @@
     document.getElementById('mtm-cust').textContent = Math.round(saved).toLocaleString();
     document.getElementById('mtm-rev').textContent = fmt.usd(saved * C.mtm.charge);
   }
-  slider.addEventListener('input', calc);
-  calc();
+  if (slider) { slider.addEventListener('input', calc); calc(); }
 
   // ---------- Jobs ----------
   var J = D.jobs;
@@ -314,8 +316,8 @@
 
   // ---------- Policy ----------
   var P = D.policy;
-  var peerSel = document.getElementById('policy-peer');
-  Object.keys(P.index).filter(function (c) { return c !== 'Canada'; }).forEach(function (c) {
+  var peerSel = el('policy-peer');
+  if (peerSel) Object.keys(P.index).filter(function (c) { return c !== 'Canada'; }).forEach(function (c) {
     var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + P.percap[c] + ' t per person)';
     if (c === 'United Kingdom') o.selected = true;
     peerSel.appendChild(o);
@@ -343,8 +345,10 @@
     return { type: 'line', data: { labels: P.years, datasets: [ds('Canada', P.index.Canada, css('--series-1')), ds(peer, P.index[peer], css('--series-2'))] },
       options: o, plugins: [targetLine()] };
   }
-  peerSel.addEventListener('change', function () { render('policy', 'policy-chart', policyChart); });
-  render('policy', 'policy-chart', policyChart);
+  if (peerSel) {
+    peerSel.addEventListener('change', function () { render('policy', 'policy-chart', policyChart); });
+    render('policy', 'policy-chart', policyChart);
+  }
 
   // ---------- Operations ----------
   var O = D.ops;
@@ -373,6 +377,7 @@
   // ---------- Segmented control wiring ----------
   function wireSeg(name, canvasId, views, initial) {
     var group = document.querySelector('.seg[data-chart="' + name + '"]');
+    if (!group) return;
     var buttons = group.querySelectorAll('button');
     buttons.forEach(function (b) {
       b.setAttribute('role', 'tab');

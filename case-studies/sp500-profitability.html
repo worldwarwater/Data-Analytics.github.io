@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the S&amp;P 500 makes its money | Stephen Drani</title>
+<meta name="description" content="Benchmarked the latest 10-K results of 493 S&amp;P 500 companies across 11 sectors to show an investment committee where profit is made, how concentrated it is, and what drives each sector&#x27;s return on equity.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Financial Analyst</p>
+    <h1>Where the S&amp;P 500 makes its money</h1>
+    <p class="lede">Benchmarked the latest 10-K results of 493 S&amp;P 500 companies across 11 sectors to show an investment committee where profit is made, how concentrated it is, and what drives each sector&#x27;s return on equity.</p>
+    <ul class="tool-chips"><li>Python</li><li>pandas</li><li>SciPy</li><li>SQL (SQLite)</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>21.5%</b><span>Median net margin in Real Estate, the highest sector</span></div><div class="kpi"><b>38.8%</b><span>Share of S&amp;P 500 profit earned by just 10 companies</span></div><div class="kpi"><b>$1.54</b><span>Operating cash per $1 of profit (median, non-financials)</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>An investment committee wanted a quick, defensible view of S&amp;P 500 profitability. Which sectors earn the best margins and returns, how much of the profit sits in a few mega-caps, and whether earnings are backed by cash.</p>
+      <h2>The data</h2>
+      <p>Latest annual 10-K figures for 503 companies from SEC EDGAR XBRL filings, joined to GICS sectors. <a href="https://github.com/datasets/s-and-p-500-companies-financials">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Clean</h4><p>Joined GICS sectors, collapsed dual-class listings (GOOGL/GOOG) on the SEC CIK, and flagged 30 negative-equity companies</p></div></li><li><span class="step-n">2</span><div><h4>Query</h4><p>Four SQL queries: a sector scorecard, top earners, negative equity and an earnings-quality screen</p></div></li><li><span class="step-n">3</span><div><h4>Analyze</h4><p>Sector medians, a Kruskal-Wallis test, a profit-concentration curve and DuPont decomposition</p></div></li><li><span class="step-n">4</span><div><h4>Communicate</h4><p>Notebook, Looker Studio dashboard guide and a 9-slide deck</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/finance-sp500-profitability/analysis.ipynb">Notebook</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/finance-sp500-profitability/sql/analysis_queries.sql">SQL queries</a><a class="btn" href="../finance-sp500-profitability/presentation.pptx">Slide deck (PPTX)</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/finance-sp500-profitability/LOOKER_STUDIO_GUIDE.md">Looker Studio guide</a></div>
+      <h3>Limitations</h3>
+      <p class="note">This is a single fiscal year, so there is no trend, and fiscal year-ends differ across companies. Banks don&#x27;t report operating income.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="fin">
+            <button class="active" data-view="margin">Net margin</button>
+            <button data-view="roe">ROE</button>
+            <button data-view="turnover">Asset turnover</button>
+            <button data-view="leverage">Leverage</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="fin-chart" aria-label="Sector profitability chart" role="img"></canvas></div>
+        <p class="note">Sector medians. ROE excludes the 30 companies with negative equity.</p>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li><strong>Profitability differs sharply by sector</strong> (Kruskal-Wallis H = 65.7, p &lt; 0.001). Real Estate leads on median net margin (21.5%), and Consumer Staples is lowest (6.6%).</li><li><strong>Margin isn't return.</strong> Real Estate has the lowest median ROE (7.8%) because its assets turn over very slowly (the lowest turnover of any sector). Consumer Discretionary leads ROE (31.8%) through turnover and leverage.</li><li><strong>Profit is concentrated.</strong> The 10 most profitable companies earn 38.8% of all net income but book only 17% of revenue.</li><li><strong>Earnings are cash-backed.</strong> Only 13 of 392 non-financial companies convert less than 80% of profit into operating cash.</li></ul>
+      
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Report sector medians alongside totals. Health Care&#x27;s aggregate margin (5.4%) hides a 13.1% median.</li><li>Track a separate mega-cap view, since about 39% of profit sits in 10 names.</li><li>Judge each sector on its own ROE driver: leverage for Financials, turnover for consumer sectors, margin for Tech.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../finance-sp500-profitability/charts/05_dupont_drivers.png" alt="dupont drivers chart" loading="lazy"></figure><figure><img src="../finance-sp500-profitability/charts/04_profit_concentration.png" alt="profit concentration chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="job-market-pipeline.html"><span>← Previous</span>Job market analysis pipeline</a>
+    <a href="sp500-valuation-returns.html" class="next"><span>Next →</span>155 years of the S&amp;P 500: what valuations tell us</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

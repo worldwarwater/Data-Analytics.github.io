@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job market analysis pipeline | Stephen Drani</title>
+<meta name="description" content="An end-to-end pipeline: generated 2,500 data-role job postings, modelled them in a normalized SQLite database, answered 10 business questions in SQL and tested the results statistically.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Business Analyst</p>
+    <h1>Job market analysis pipeline</h1>
+    <p class="lede">An end-to-end pipeline: generated 2,500 data-role job postings, modelled them in a normalized SQLite database, answered 10 business questions in SQL and tested the results statistically.</p>
+    <ul class="tool-chips"><li>Python</li><li>SQL</li><li>SQLite</li><li>SciPy</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>2,500</b><span>Data-role job postings in the pipeline</span></div><div class="kpi"><b>10</b><span>SQL business questions answered</span></div><div class="kpi"><b>+59%</b><span>More applicants on remote roles</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>Job seekers want to know which data skills pay the most, whether remote work pays differently, and what entry-level analysts should learn first.</p>
+      <h2>The data</h2>
+      <p>A synthetic dataset built with generate_dataset.py. The project demonstrates the pipeline and SQL, not real market figures. <a href="../job-market-analysis/">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Generate</h4><p>Realistic synthetic postings with salary, skills, location and experience</p></div></li><li><span class="step-n">2</span><div><h4>Model</h4><p>A normalized SQLite schema: postings, skills and categories</p></div></li><li><span class="step-n">3</span><div><h4>Query</h4><p>10 SQL analysis queries: skill pay, remote gap, city rankings, skill pairs</p></div></li><li><span class="step-n">4</span><div><h4>Test</h4><p>T-tests, ANOVA, chi-square and Cohen&#x27;s d, with a Looker Studio dashboard</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/job-market-analysis/sql/analysis_queries.sql">SQL queries</a><a class="btn" href="../job-market-analysis/">Project README</a><a class="btn" href="https://lookerstudio.google.com/s/g3VbO0T8B4c">Live dashboard ↗</a></div>
+      <h3>Limitations</h3>
+      <p class="note">The dataset is synthetic, so the findings illustrate the method rather than the real job market.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="jobs">
+            <button class="active" data-view="paying">Top-paying skills</button>
+            <button data-view="demand">Most in-demand</button>
+            <button data-view="experience">By experience</button>
+            <button data-view="title">By job title</button>
+            <button data-view="worktype">Remote vs on-site</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="jobs-chart" aria-label="Job market chart" role="img"></canvas></div>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li>ML tools (TensorFlow, Spark MLlib, Scikit-learn) carry a <strong>$20–25K premium</strong> over core skills.</li><li>Remote roles pay about <strong>$4,400 more</strong> but draw <strong>59% more applicants</strong>.</li><li>Average pay more than doubles from entry level ($80K) to lead ($171K).</li></ul>
+      
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Pair SQL and Python with one BI tool for the broadest entry-level coverage.</li><li>Treat ML skills as the main salary lever after the core stack.</li><li>Expect much stronger competition for remote roles.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../job-market-analysis/charts/05_salary_by_experience.png" alt="salary by experience chart" loading="lazy"></figure><figure><img src="../job-market-analysis/charts/02_salary_by_work_type.png" alt="salary by work type chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="customer-churn.html"><span>← Previous</span>Customer churn analysis &amp; prediction</a>
+    <a href="sp500-profitability.html" class="next"><span>Next →</span>Where the S&amp;P 500 makes its money</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

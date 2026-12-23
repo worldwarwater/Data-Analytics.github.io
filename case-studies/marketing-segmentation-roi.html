@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing campaign segmentation &amp; ROI | Stephen Drani</title>
+<meta name="description" content="Segmented retail customers with RFM scoring and K-Means clustering, compared campaign response across segments and channels, and validated the differences statistically.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Marketing Analyst</p>
+    <h1>Marketing campaign segmentation &amp; ROI</h1>
+    <p class="lede">Segmented retail customers with RFM scoring and K-Means clustering, compared campaign response across segments and channels, and validated the differences statistically.</p>
+    <ul class="tool-chips"><li>Python</li><li>SQL</li><li>Scikit-learn</li><li>SciPy</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>2,205</b><span>Customers segmented with RFM and K-Means</span></div><div class="kpi"><b>48%</b><span>Campaign response from Champions, against 11% for Hibernating</span></div><div class="kpi"><b>9</b><span>Statistical tests validating the segments</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>A retailer wanted to know which customers are worth targeting, how they respond to campaigns, and which channels deliver the best return.</p>
+      <h2>The data</h2>
+      <p>Kaggle marketing campaign dataset: 2,240 customers (2,205 after cleaning) with demographics, spend by category, channel purchases and campaign responses. <a href="https://www.kaggle.com/datasets/jackdaoud/marketing-data">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Clean</h4><p>Handled missing income and outliers, and engineered age, tenure and total spend</p></div></li><li><span class="step-n">2</span><div><h4>Segment</h4><p>RFM scoring into 8 segments, plus K-Means clustering (K = 4)</p></div></li><li><span class="step-n">3</span><div><h4>Test</h4><p>9 tests including chi-square, ANOVA, t-test and Mann-Whitney</p></div></li><li><span class="step-n">4</span><div><h4>Communicate</h4><p>Notebooks, SQL queries and a live Looker Studio dashboard</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/tree/main/marketing-campaign-analysis/notebooks">Notebooks</a><a class="btn" href="../marketing-campaign-analysis/">Project README</a><a class="btn" href="https://lookerstudio.google.com/s/sN0LOkumv0o">Live dashboard ↗</a></div>
+      <h3>Limitations</h3>
+      <p class="note">Channel ROI relies on assumed contact costs. The data is a single retailer snapshot.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="mkt">
+            <button class="active" data-view="spend">Avg spend</button>
+            <button data-view="resp">Response rate</button>
+            <button data-view="share">Share of spend</button>
+            <button data-view="n">Customers</button>
+            <button data-view="scatter">Income vs spend</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="mkt-chart" aria-label="Marketing segment chart" role="img"></canvas></div>
+        <details class="table-toggle">
+          <summary>Statistical test results</summary>
+          <div class="table-scroll"><table id="mkt-tests"></table></div>
+        </details>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li><strong>Hibernating customers are 68% of the base and 61% of spend.</strong> Loyal customers are 10% of the base but 21% of spend.</li><li><strong>Champions respond at 48%</strong>, against 11% for Hibernating customers.</li><li><strong>Income explains about 68% of the variance in spend</strong> (Pearson r = 0.82).</li><li>Channel ROI uses assumed contact costs, because the dataset has no cost data.</li></ul>
+      
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Focus campaign budget on Champions, Loyal and Promising segments, which have the highest response rates.</li><li>Build a reactivation offer for the large Hibernating base rather than broad campaigns.</li><li>Collect real contact-cost data to replace the ROI assumptions.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../marketing-campaign-analysis/visualizations/03_roi_by_channel.png" alt="roi by channel chart" loading="lazy"></figure><figure><img src="../marketing-campaign-analysis/visualizations/01_rfm_segment_distribution.png" alt="rfm segment distribution chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="nyc-taxi-operations.html"><span>← Previous</span>NYC taxi operations: when to drive, what pays, who tips</a>
+    <a href="customer-churn.html" class="next"><span>Next →</span>Customer churn analysis &amp; prediction</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>155 years of the S&amp;P 500: what valuations tell us | Stephen Drani</title>
+<meta name="description" content="Rebuilt an inflation-adjusted total-return index for the S&amp;P 500 back to 1871, measured every major bear market, and tested whether starting valuation predicts the next decade&#x27;s return.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Market Analyst</p>
+    <h1>155 years of the S&amp;P 500: what valuations tell us</h1>
+    <p class="lede">Rebuilt an inflation-adjusted total-return index for the S&amp;P 500 back to 1871, measured every major bear market, and tested whether starting valuation predicts the next decade&#x27;s return.</p>
+    <ul class="tool-chips"><li>Python</li><li>NumPy</li><li>SciPy</li><li>SQL (SQLite)</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>7.1%</b><span>Real return per year since 1871, dividends reinvested</span></div><div class="kpi"><b>62%</b><span>Share of that return that came from dividends</span></div><div class="kpi"><b>38.3</b><span>CAPE in December 2026, above 98% of history</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>A wealth-management team needed evidence-based talking points for clients asking whether now is a good time to invest: long-run returns, how bad bear markets get, and what today&#x27;s valuation implies.</p>
+      <h2>The data</h2>
+      <p>Robert Shiller&#x27;s monthly S&amp;P Composite data (price, dividends, earnings, CPI, 10-year yield, CAPE), 1871–2026. <a href="https://github.com/datasets/s-and-p-500">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Build</h4><p>A real total-return index with dividends reinvested monthly and deflated by CPI</p></div></li><li><span class="step-n">2</span><div><h4>Measure</h4><p>Returns by decade, drawdown episodes (peak, trough, recovery) and rolling 10- and 20-year returns</p></div></li><li><span class="step-n">3</span><div><h4>Test</h4><p>Paired 1,629 starting months with the next 10 years&#x27; return, using Spearman correlation, a log-linear fit and CAPE quintiles</p></div></li><li><span class="step-n">4</span><div><h4>Communicate</h4><p>Notebook, SQL checks, Looker Studio guide and a 9-slide deck</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/market-sp500-valuation-returns/analysis.ipynb">Notebook</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/market-sp500-valuation-returns/sql/analysis_queries.sql">SQL queries</a><a class="btn" href="../market-sp500-valuation-returns/presentation.pptx">Slide deck (PPTX)</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/market-sp500-valuation-returns/LOOKER_STUDIO_GUIDE.md">Looker Studio guide</a></div>
+      <h3>Limitations</h3>
+      <p class="note">The data uses monthly average prices and ignores fees and taxes. Overlapping 10-year windows overstate statistical confidence. Educational analysis, not investment advice.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="mkt2">
+            <button class="active" data-view="quint">Valuation vs next 10 years</button>
+            <button data-view="decade">Returns by decade</button>
+            <button data-view="growth">Growth of $1</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="mkt2-chart" aria-label="Stock market valuation chart" role="img"></canvas></div>
+        <p class="note">All returns are real (after inflation) with dividends reinvested.</p>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li><strong>About 7.1% a year after inflation</strong> since 1871. Price alone gave 2.7%, so dividends supplied about 62% of the real return.</li><li><strong>Bear markets are deep and slow.</strong> 1929 fell 77% in real terms, and 2000–2009 needed almost 13 years to recover.</li><li><strong>Valuation matters.</strong> Starting from the cheapest fifth, the median decade returned 10.6% a year. From the most expensive fifth, the median was 4.5% a year and 27% of decades lost money.</li><li><strong>Time helps.</strong> 11% of 10-year periods lost money after inflation, but only one 20-year window did.</li></ul>
+      
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Set client expectations below the long-run 7% while CAPE is near 38.</li><li>Emphasize dividends and reinvestment over market timing.</li><li>Frame equities as a 20-year asset, where the historical loss rate is close to zero.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../market-sp500-valuation-returns/charts/01_growth_of_1_dollar.png" alt="growth of 1 dollar chart" loading="lazy"></figure><figure><img src="../market-sp500-valuation-returns/charts/03_drawdowns.png" alt="drawdowns chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="sp500-profitability.html"><span>← Previous</span>Where the S&amp;P 500 makes its money</a>
+    <a href="canada-emissions-target.html" class="next"><span>Next →</span>Is Canada on track for its 2030 emissions target?</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

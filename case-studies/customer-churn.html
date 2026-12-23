@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer churn analysis &amp; prediction | Stephen Drani</title>
+<meta name="description" content="Explored churn across 7,043 telecom customers, identified the drivers that matter, and built a logistic regression model that scores each customer&#x27;s risk of leaving.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Marketing Analyst</p>
+    <h1>Customer churn analysis &amp; prediction</h1>
+    <p class="lede">Explored churn across 7,043 telecom customers, identified the drivers that matter, and built a logistic regression model that scores each customer&#x27;s risk of leaving.</p>
+    <ul class="tool-chips"><li>Python</li><li>pandas</li><li>Scikit-learn</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>29.4%</b><span>Overall churn rate across 7,043 customers</span></div><div class="kpi"><b>42%</b><span>Churn on month-to-month contracts (two-year: 9%)</span></div><div class="kpi"><b>0.74</b><span>ROC-AUC of the logistic regression risk model</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>A telecom company was losing customers and wanted to know why, and which customers were most likely to leave next, so retention teams could act early.</p>
+      <h2>The data</h2>
+      <p>Telecom customer dataset: 7,043 customers and 21 features (contract, tenure, services, billing, churn). <a href="../customer-churn-analysis/">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Clean</h4><p>Fixed types and missing charges, and engineered tenure bands and service counts</p></div></li><li><span class="step-n">2</span><div><h4>Explore</h4><p>Churn by contract, tenure, internet type, payment method and add-on services</p></div></li><li><span class="step-n">3</span><div><h4>Model</h4><p>Logistic regression with a train/test split, ROC-AUC of about 0.74, and risk tiers</p></div></li><li><span class="step-n">4</span><div><h4>Communicate</h4><p>Notebook and a live Looker Studio dashboard</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/customer-churn-analysis/churn_analysis.ipynb">Notebook</a><a class="btn" href="../customer-churn-analysis/">Project README</a><a class="btn" href="https://lookerstudio.google.com/s/ra8vaWVRUzQ">Live dashboard ↗</a></div>
+      <h3>Limitations</h3>
+      <p class="note">Observational data, so the drivers are associations, not proven causes. The model is a baseline logistic regression.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <label class="select-label">Churn rate by
+            <select id="churn-dim">
+              <option value="Contract">Contract type</option>
+              <option value="Tenure">Tenure</option>
+              <option value="InternetService">Internet service</option>
+              <option value="PaymentMethod">Payment method</option>
+              <option value="Services">Number of add-on services</option>
+            </select>
+          </label>
+        </div>
+        <div class="canvas-box"><canvas id="churn-chart" aria-label="Churn rate chart" role="img"></canvas></div>
+        <p class="note">Dashed line: overall churn rate.</p>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li><strong>Contract type is the strongest driver.</strong> Month-to-month customers churn at 42%, against 17% (one-year) and 9% (two-year).</li><li><strong>The first two years carry the most risk</strong>, at 36–37% churn against about 21–23% after that.</li><li>Churned customers pay more ($69 vs $64 a month), and fiber customers churn most.</li><li>Payment method and number of add-on services make little difference.</li></ul>
+      <div class="calc">
+          <label for="mtm-slider">What if we moved <output id="mtm-pct">10</output>% of month-to-month customers onto annual contracts?</label>
+          <input type="range" id="mtm-slider" min="0" max="50" step="1" value="10">
+          <p class="calc-out"><span id="mtm-cust">0</span> fewer churned customers, about <strong id="mtm-rev">$0</strong> a month in retained revenue.</p>
+          <p class="note">Assumes converted customers take on the one-year churn rate (17.2%) and keep the month-to-month average bill ($65.69).</p>
+        </div>
+
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Offer incentives to move month-to-month customers onto annual contracts (see the calculator above).</li><li>Build an onboarding and early-retention program for the first 24 months.</li><li>Review fiber pricing and value, given its higher churn.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../customer-churn-analysis/charts/03_churn_by_tenure.png" alt="churn by tenure chart" loading="lazy"></figure><figure><img src="../customer-churn-analysis/charts/05_churn_by_internet.png" alt="churn by internet chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="marketing-segmentation-roi.html"><span>← Previous</span>Marketing campaign segmentation &amp; ROI</a>
+    <a href="job-market-pipeline.html" class="next"><span>Next →</span>Job market analysis pipeline</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
