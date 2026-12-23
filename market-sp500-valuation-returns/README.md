@@ -45,6 +45,7 @@ market-sp500-valuation-returns/
 │   ├── cape_quintiles.csv         # Forward returns by starting CAPE quintile
 │   └── decade_returns.csv         # Real return by decade
 ├── charts/
+├── presentation.pptx              # Slide deck
 └── LOOKER_STUDIO_GUIDE.md
 ```
 
@@ -54,6 +55,10 @@ market-sp500-valuation-returns/
 pip install -r requirements.txt
 jupyter notebook analysis.ipynb
 ```
+
+## Slide deck
+
+**[presentation.pptx](presentation.pptx)** is a 9-slide PowerPoint summary (executive summary, findings with native, editable charts, recommendations, methods). Speaker notes are included.
 
 ## Dashboard
 

@@ -50,6 +50,7 @@ operations-nyc-taxi/
 │   ├── hourly_summary.csv              # Speed, duration and trips by hour
 │   └── demand_by_weekday_hour.csv      # Heatmap table
 ├── charts/
+├── presentation.pptx              # Slide deck
 └── LOOKER_STUDIO_GUIDE.md
 ```
 
@@ -59,6 +60,10 @@ operations-nyc-taxi/
 pip install -r requirements.txt
 jupyter notebook analysis.ipynb
 ```
+
+## Slide deck
+
+**[presentation.pptx](presentation.pptx)** is a 9-slide PowerPoint summary (executive summary, findings with native, editable charts, recommendations, methods). Speaker notes are included.
 
 ## Dashboard
 

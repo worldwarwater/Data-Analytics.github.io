@@ -23,7 +23,7 @@ An investment committee wants a quick, defensible view of where profit is made i
 - **Profitability differs sharply by sector** (Kruskal-Wallis H = 65.7, p < 0.001). Real Estate has the highest median net margin (21.5%), followed by Financials (18.9%) and Information Technology (16.9%). Consumer Staples is lowest (6.6%).
 - **Margin is not the same as return.** Real Estate has the lowest median ROE (7.8%) because its assets turn over only 0.16 times a year. Consumer Discretionary leads ROE (31.8%) through fast asset turnover and leverage.
 - **Aggregate and median views disagree.** Health Care's aggregate margin is 5.4% against a 13.1% median, because drug distributors with huge revenue and thin margins dominate the sector total.
-- **Profit is concentrated.** The 10 most profitable companies earn about 39% of all S&P 500 net income, but only 25% of revenue.
+- **Profit is concentrated.** The 10 most profitable companies earn about 39% of all S&P 500 net income, but only 17% of revenue.
 - **Earnings quality is broadly strong.** The median non-financial company generates $1.54 of operating cash per $1 of profit. Only 13 of 392 convert less than 80%.
 
 | | |
@@ -42,6 +42,7 @@ finance-sp500-profitability/
 │   ├── company_metrics.csv       # One row per company with all ratios (Looker source)
 │   └── sector_summary.csv        # Sector medians and totals (Looker source)
 ├── charts/                       # Exported charts
+├── presentation.pptx              # Slide deck
 └── LOOKER_STUDIO_GUIDE.md        # Step-by-step dashboard build
 ```
 
@@ -51,6 +52,10 @@ finance-sp500-profitability/
 pip install -r requirements.txt
 jupyter notebook analysis.ipynb
 ```
+
+## Slide deck
+
+**[presentation.pptx](presentation.pptx)** is a 9-slide PowerPoint summary (executive summary, findings with native, editable charts, recommendations, methods). Speaker notes are included.
 
 ## Dashboard
 

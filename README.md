@@ -14,7 +14,7 @@ Benchmarked the latest 10-K results (SEC EDGAR) of 493 S&P 500 companies across 
 
 **Key Finding:** Real Estate has the highest median net margin (21.5%) but the lowest ROE (7.8%), and the 10 most profitable companies earn about 39% of all S&P 500 net income.
 
-[View Project](finance-sp500-profitability/) | [Looker Studio Guide](finance-sp500-profitability/LOOKER_STUDIO_GUIDE.md)
+[View Project](finance-sp500-profitability/) | [Looker Studio Guide](finance-sp500-profitability/LOOKER_STUDIO_GUIDE.md) | [Slide Deck](finance-sp500-profitability/presentation.pptx)
 
 ---
 
@@ -24,7 +24,7 @@ Built an inflation-adjusted total-return index from Robert Shiller's data (1871�
 
 **Key Finding:** The market returned about 7.1% a year after inflation, with 62% of that from dividends. The most expensive fifth of starting valuations produced a median real return of 4.5% a year over the next 10 years, against 10.6% for the cheapest fifth.
 
-[View Project](market-sp500-valuation-returns/) | [Looker Studio Guide](market-sp500-valuation-returns/LOOKER_STUDIO_GUIDE.md)
+[View Project](market-sp500-valuation-returns/) | [Looker Studio Guide](market-sp500-valuation-returns/LOOKER_STUDIO_GUIDE.md) | [Slide Deck](market-sp500-valuation-returns/presentation.pptx)
 
 ---
 
@@ -34,7 +34,7 @@ Measured Canada's greenhouse-gas emissions against its 40–45% reduction target
 
 **Key Finding:** Emissions were only 6.3% below 2005 in 2024, so hitting the target needs cuts of 7–8.5% a year. Population growth of 22.5% offset a 23.5% drop in emissions per person.
 
-[View Project](policy-canada-emissions-target/) | [Looker Studio Guide](policy-canada-emissions-target/LOOKER_STUDIO_GUIDE.md)
+[View Project](policy-canada-emissions-target/) | [Looker Studio Guide](policy-canada-emissions-target/LOOKER_STUDIO_GUIDE.md) | [Slide Deck](policy-canada-emissions-target/presentation.pptx)
 
 ---
 
@@ -44,7 +44,7 @@ Cleaned 6,286 NYC taxi trips to support fleet scheduling: when demand peaks, how
 
 **Key Finding:** Median speed halves from 17 mph overnight to under 9 mph on weekday afternoons, while 17:00–22:00 carries 30% of demand. 46% of green-cab card trips record no tip, against 5% for yellow cabs.
 
-[View Project](operations-nyc-taxi/) | [Looker Studio Guide](operations-nyc-taxi/LOOKER_STUDIO_GUIDE.md)
+[View Project](operations-nyc-taxi/) | [Looker Studio Guide](operations-nyc-taxi/LOOKER_STUDIO_GUIDE.md) | [Slide Deck](operations-nyc-taxi/presentation.pptx)
 
 ---
 

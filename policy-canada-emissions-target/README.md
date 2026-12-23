@@ -53,6 +53,7 @@ policy-canada-emissions-target/
 │   ├── peer_comparison.csv         # One row per country
 │   └── canada_2030_pathways.csv    # Trend vs target paths, 2024-2030
 ├── charts/
+├── presentation.pptx              # Slide deck
 └── LOOKER_STUDIO_GUIDE.md
 ```
 
@@ -62,6 +63,10 @@ policy-canada-emissions-target/
 pip install -r requirements.txt
 jupyter notebook analysis.ipynb
 ```
+
+## Slide deck
+
+**[presentation.pptx](presentation.pptx)** is a 9-slide PowerPoint summary (executive summary, findings with native, editable charts, recommendations, methods). Speaker notes are included.
 
 ## Dashboard
 
