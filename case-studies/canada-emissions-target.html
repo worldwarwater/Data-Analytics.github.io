@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Canada on track for its 2030 emissions target? | Stephen Drani</title>
+<meta name="description" content="Measured Canada&#x27;s greenhouse-gas emissions against its 2030 commitment and G7 peers, then broke the trend down into population, emissions per person and fuel mix to show where policy effort should go.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Policy Analyst</p>
+    <h1>Is Canada on track for its 2030 emissions target?</h1>
+    <p class="lede">Measured Canada&#x27;s greenhouse-gas emissions against its 2030 commitment and G7 peers, then broke the trend down into population, emissions per person and fuel mix to show where policy effort should go.</p>
+    <ul class="tool-chips"><li>Python</li><li>pandas</li><li>SQL (window functions)</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>-6.3%</b><span>Change in emissions 2005–2024 (target: -40% to -45%)</span></div><div class="kpi"><b>7–8.5%</b><span>Cut needed every year to 2030</span></div><div class="kpi"><b>+22.5%</b><span>Population growth since 2005, while per-person emissions fell 23.5%</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>Canada committed to cut emissions 40–45% below 2005 by 2030. A policy team needed to know how far off track it is, how peers compare, and which drivers explain the gap.</p>
+      <h2>The data</h2>
+      <p>Our World in Data CO₂ and greenhouse-gas dataset (Global Carbon Project, Jones et al.) for the G7 and Australia, 1990–2024. These estimates differ from Canada&#x27;s official inventory, so the target is applied to the dataset&#x27;s own 2005 baseline. <a href="https://github.com/owid/co2-data">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Define</h4><p>Total GHG excluding land use: comparable across countries and less volatile</p></div></li><li><span class="step-n">2</span><div><h4>Measure</h4><p>Progress vs target, the required annual cut, and a 10-year trend projection to 2030</p></div></li><li><span class="step-n">3</span><div><h4>Compare</h4><p>Peers on change since 2005, emissions per person and per dollar of GDP</p></div></li><li><span class="step-n">4</span><div><h4>Decompose</h4><p>Population × per-person emissions, plus coal / oil / gas fuel mix</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/policy-canada-emissions-target/analysis.ipynb">Notebook</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/policy-canada-emissions-target/sql/analysis_queries.sql">SQL queries</a><a class="btn" href="../policy-canada-emissions-target/presentation.pptx">Slide deck (PPTX)</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/policy-canada-emissions-target/LOOKER_STUDIO_GUIDE.md">Looker Studio guide</a></div>
+      <h3>Limitations</h3>
+      <p class="note">OWID totals differ from the official National Inventory Report. Land use is excluded. GDP data ends in 2022. The projection is linear, not an energy-system model.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <label class="select-label">Compare Canada with
+            <select id="policy-peer"></select>
+          </label>
+        </div>
+        <div class="canvas-box"><canvas id="policy-chart" aria-label="Emissions indexed to 2005" role="img"></canvas></div>
+        <p class="note">Emissions indexed to 2005 = 100. Dashed line: the 2030 target (60).</p>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li><strong>Off track.</strong> 2024 emissions were only 6.3% below 2005. The current trend lands about 200 Mt above the 40% target.</li><li><strong>Peers show it's possible.</strong> The UK (-46%) and Italy (-40%) have already reached Canada's goal.</li><li><strong>Population is the hidden headwind.</strong> Emissions per person fell 23.5%, but population grew 22.5%.</li><li><strong>Fuel switching worked once.</strong> Coal CO₂ fell 75%, but natural gas CO₂ rose 47% over the same period.</li></ul>
+      
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Target natural gas, the one fuel whose emissions grew, starting with oil and gas methane and flaring.</li><li>Track intensity KPIs (t per person, kg per $ of GDP) alongside the absolute target.</li><li>Electrify heat and transport as the grid gets cleaner, to cut the oil and gas used directly.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../policy-canada-emissions-target/charts/02_peer_comparison.png" alt="peer comparison chart" loading="lazy"></figure><figure><img src="../policy-canada-emissions-target/charts/03_canada_fuel_mix.png" alt="canada fuel mix chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="sp500-valuation-returns.html"><span>← Previous</span>155 years of the S&amp;P 500: what valuations tell us</a>
+    <a href="nyc-taxi-operations.html" class="next"><span>Next →</span>NYC taxi operations: when to drive, what pays, who tips</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

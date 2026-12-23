@@ -2,6 +2,7 @@
   'use strict';
   var D = window.PORTFOLIO_DATA;
   var charts = {};
+  function el(id) { return document.getElementById(id); }
 
   function css(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -26,37 +27,44 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
 
   // ---------- Hero stats ----------
-  var total = D.churn.n + D.jobs.n + D.marketing.n + D.books.n;
+  var total = D.churn.n + D.jobs.n + D.marketing.n + D.books.n + D.finance.n + D.ops.n + D.market.n + D.policy.n;
   var stats = [
     [total.toLocaleString(), 'records analyzed across projects'],
-    ['6', 'end-to-end projects'],
+    ['10', 'end-to-end projects'],
     ['3', 'live Looker Studio dashboards'],
-    ['3', 'languages: Python, SQL, R']
+    ['6', 'analyst roles, from finance to operations']
   ];
-  document.getElementById('hero-stats').innerHTML = stats.map(function (s) {
+  if (el('hero-stats')) el('hero-stats').innerHTML = stats.map(function (s) {
     return '<div class="stat"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>';
   }).join('');
 
   document.querySelectorAll('[data-bind]').forEach(function (el) {
     var path = el.getAttribute('data-bind').split('.');
-    el.textContent = D[path[0]][path[1]];
+    var v = D[path[0]][path[1]];
+    el.textContent = typeof v === 'number' && v >= 1000 ? v.toLocaleString() : v;
   });
 
-  // ---------- Filters ----------
-  var chips = document.querySelectorAll('#filters .chip');
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('active'); });
-      chip.classList.add('active');
-      var f = chip.getAttribute('data-filter');
-      var shown = 0;
-      document.querySelectorAll('.project').forEach(function (p) {
-        var match = f === 'all' || p.getAttribute('data-tags').split(' ').indexOf(f) !== -1;
-        p.hidden = !match;
-        if (match) shown++;
+  // ---------- Filters (role AND tool) ----------
+  var active = { role: 'all', tool: 'all' };
+  function applyFilters() {
+    var shown = 0;
+    document.querySelectorAll('.card[data-role]').forEach(function (p) {
+      var okTool = active.tool === 'all' || (p.getAttribute('data-tags') || '').split(' ').indexOf(active.tool) !== -1;
+      var okRole = active.role === 'all' || p.getAttribute('data-role') === active.role;
+      p.hidden = !(okTool && okRole);
+      if (!p.hidden) shown++;
+    });
+    if (el('empty-msg')) el('empty-msg').hidden = shown > 0;
+  }
+  [['role-filters', 'role'], ['filters', 'tool']].forEach(function (g) {
+    var chips = document.querySelectorAll('#' + g[0] + ' .chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        active[g[1]] = chip.getAttribute('data-filter');
+        applyFilters();
       });
-      document.getElementById('empty-msg').hidden = shown > 0;
-      Object.keys(charts).forEach(function (k) { charts[k].chart && charts[k].chart.resize(); });
     });
   });
 
@@ -119,7 +127,8 @@
     entry.canvasId = canvasId;
     entry.configFn = configFn;
     if (entry.chart) entry.chart.destroy();
-    entry.chart = new Chart(document.getElementById(canvasId), configFn());
+    if (!el(canvasId)) return;
+    entry.chart = new Chart(el(canvasId), configFn());
   }
   function redrawAll() {
     Object.keys(charts).forEach(function (k) { render(k, charts[k].canvasId, charts[k].configFn); });
@@ -197,7 +206,7 @@
       if (parseFloat(r[2]) < 0.001) r[2] = '&lt; 0.001'; else r[2] = String(Math.round(parseFloat(r[2]) * 1000) / 1000);
       return '<tr>' + r.map(function (c, i) { return '<td>' + (i === 2 ? c : c.replace(/[<>&]/g, '')) + '</td>'; }).join('') + '</tr>';
     }).join('') + '</tbody>';
-  document.getElementById('mkt-tests').innerHTML = tbl;
+  if (el('mkt-tests')) el('mkt-tests').innerHTML = tbl;
 
   // ---------- Churn ----------
   var C = D.churn;
@@ -212,8 +221,10 @@
       plugins: [refLine(C.rate)]
     });
   }
-  dimSel.addEventListener('change', function () { render('churn', 'churn-chart', churnChart); });
-  render('churn', 'churn-chart', churnChart);
+  if (dimSel) {
+    dimSel.addEventListener('change', function () { render('churn', 'churn-chart', churnChart); });
+    render('churn', 'churn-chart', churnChart);
+  }
 
   var slider = document.getElementById('mtm-slider');
   function calc() {
@@ -224,8 +235,7 @@
     document.getElementById('mtm-cust').textContent = Math.round(saved).toLocaleString();
     document.getElementById('mtm-rev').textContent = fmt.usd(saved * C.mtm.charge);
   }
-  slider.addEventListener('input', calc);
-  calc();
+  if (slider) { slider.addEventListener('input', calc); calc(); }
 
   // ---------- Jobs ----------
   var J = D.jobs;
@@ -260,9 +270,114 @@
       tooltip: function (c) { return ' ' + c.raw + ' books'; } });
   });
 
+  // ---------- Finance ----------
+  var F = D.finance;
+  function sortedBy(vals) {
+    var idx = vals.map(function (_, i) { return i; }).sort(function (a, b) { return vals[b] - vals[a]; });
+    return { labels: idx.map(function (i) { return F.sectors[i]; }), values: idx.map(function (i) { return vals[i]; }) };
+  }
+  var finViews = {};
+  [['margin', fmt.pct, 'Median net margin', '%'], ['roe', fmt.pct, 'Median return on equity', '%'],
+   ['turnover', function (v) { return v + 'x'; }, 'Median asset turnover (revenue / assets)', 'x'],
+   ['leverage', function (v) { return v + 'x'; }, 'Median equity multiplier (assets / equity)', 'x']].forEach(function (c) {
+    finViews[c[0]] = function () {
+      var d = sortedBy(F[c[0]]);
+      return bar(d.labels, d.values, { horizontal: true, tick: c[1], axisTitle: c[2],
+        tooltip: function (ctx) { return ' ' + ctx.raw + c[3]; } });
+    };
+  });
+  wireSeg('fin', 'fin-chart', finViews, 'margin');
+
+  // ---------- Market ----------
+  var MK = D.market;
+  var mkViews = {
+    quint: function () {
+      var labels = MK.quintiles.labels.map(function (l, i) { return [l, 'CAPE ' + MK.quintiles.ranges[i]]; });
+      return bar(labels, MK.quintiles.median, { tick: fmt.pct, axisTitle: 'Median next-10-year real return (% a year)',
+        tooltip: function (c) { return [' Median ' + c.raw + '% a year', ' ' + MK.quintiles.neg[c.dataIndex] + '% of decades lost money']; } });
+    },
+    decade: function () {
+      return bar(MK.decades.labels, MK.decades.values, { tick: fmt.pct, axisTitle: 'Annualized real return',
+        highlight: function (i) { return MK.decades.values[i] >= 0; },
+        tooltip: function (c) { return ' ' + c.raw + '% a year after inflation'; } });
+    },
+    growth: function () {
+      var o = baseOptions({ tick: function (v) { return '$' + Number(v).toLocaleString(); }, axisTitle: 'Value of $1 invested in 1871 (log scale, real)' });
+      o.scales.y.type = 'logarithmic';
+      o.scales.y.beginAtZero = false;
+      o.scales.y.ticks.callback = function (v) { var l = Math.log10(v); return Math.abs(l - Math.round(l)) < 1e-9 ? '$' + Number(v).toLocaleString() : ''; };
+      o.scales.x.ticks.autoSkip = true; o.scales.x.ticks.maxTicksLimit = 9;
+      o.plugins.tooltip.callbacks = { label: function (c) { return ' $' + Number(c.raw).toLocaleString() + (MK.cape_year[c.dataIndex] ? '  ·  CAPE ' + MK.cape_year[c.dataIndex] : ''); } };
+      o.interaction = { mode: 'index', intersect: false };
+      return { type: 'line', data: { labels: MK.years, datasets: [{ data: MK.tr, borderColor: css('--series-1'), borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0 }] }, options: o };
+    }
+  };
+  wireSeg('mkt2', 'mkt2-chart', mkViews, 'quint');
+
+  // ---------- Policy ----------
+  var P = D.policy;
+  var peerSel = el('policy-peer');
+  if (peerSel) Object.keys(P.index).filter(function (c) { return c !== 'Canada'; }).forEach(function (c) {
+    var o = document.createElement('option'); o.value = c; o.textContent = c + ' (' + P.percap[c] + ' t per person)';
+    if (c === 'United Kingdom') o.selected = true;
+    peerSel.appendChild(o);
+  });
+  function targetLine() {
+    return {
+      id: 'target',
+      afterDatasetsDraw: function (chart) {
+        var y = chart.scales.y.getPixelForValue(60), a = chart.chartArea, ctx = chart.ctx;
+        ctx.save(); ctx.strokeStyle = css('--text-secondary'); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(a.left, y); ctx.lineTo(a.right, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = css('--text-secondary'); ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText("Canada's 2030 target", a.left + 6, y - 6); ctx.restore();
+      }
+    };
+  }
+  function policyChart() {
+    var peer = peerSel.value;
+    var o = baseOptions({ legend: true, axisTitle: 'Emissions index (2005 = 100)' });
+    o.scales.y.beginAtZero = false; o.scales.y.min = 40;
+    o.scales.x.ticks.autoSkip = true; o.scales.x.ticks.maxTicksLimit = 8;
+    o.interaction = { mode: 'index', intersect: false };
+    o.plugins.tooltip.callbacks = { label: function (c) { return ' ' + c.dataset.label + ': ' + c.raw; } };
+    var ds = function (label, data, color) { return { label: label, data: data, borderColor: color, backgroundColor: color, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4 }; };
+    return { type: 'line', data: { labels: P.years, datasets: [ds('Canada', P.index.Canada, css('--series-1')), ds(peer, P.index[peer], css('--series-2'))] },
+      options: o, plugins: [targetLine()] };
+  }
+  if (peerSel) {
+    peerSel.addEventListener('change', function () { render('policy', 'policy-chart', policyChart); });
+    render('policy', 'policy-chart', policyChart);
+  }
+
+  // ---------- Operations ----------
+  var O = D.ops;
+  var opsViews = {
+    speed: function () {
+      var o = baseOptions({ tick: function (v) { return v + ' mph'; }, axisTitle: 'Median speed' });
+      o.interaction = { mode: 'index', intersect: false };
+      o.plugins.tooltip.callbacks = { title: function (c) { return c[0].label + ':00'; }, label: function (c) { return ' ' + c.raw + ' mph median'; } };
+      return { type: 'line', data: { labels: O.hours, datasets: [{ data: O.speed, borderColor: css('--series-1'), backgroundColor: css('--series-1'), borderWidth: 2, pointRadius: 3, pointHoverRadius: 5 }] }, options: o };
+    },
+    share: function () {
+      var max = Math.max.apply(null, O.share);
+      return bar(O.hours, O.share, { tick: fmt.pct, axisTitle: 'Share of all trips by pickup hour',
+        highlight: function (i) { return +O.hours[i] >= 17 && +O.hours[i] <= 21; },
+        tooltip: function (c) { return ' ' + c.raw + '% of trips'; } });
+    },
+    notip: function () {
+      var labels = ['Yellow cabs', 'Green cabs'], vals = [O.notip.yellow, O.notip.green];
+      return bar(labels, vals, { tick: fmt.pct, axisTitle: 'Card trips recording a $0 tip',
+        highlight: function (i) { return i === 1; },
+        tooltip: function (c) { return ' ' + c.raw + '% of card trips show no tip'; } });
+    }
+  };
+  wireSeg('ops', 'ops-chart', opsViews, 'speed');
+
   // ---------- Segmented control wiring ----------
   function wireSeg(name, canvasId, views, initial) {
     var group = document.querySelector('.seg[data-chart="' + name + '"]');
+    if (!group) return;
     var buttons = group.querySelectorAll('button');
     buttons.forEach(function (b) {
       b.setAttribute('role', 'tab');

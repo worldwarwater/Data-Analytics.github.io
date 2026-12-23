@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC taxi operations: when to drive, what pays, who tips | Stephen Drani</title>
+<meta name="description" content="Cleaned 6,286 NYC taxi trips and turned them into a fleet-scheduling view: when demand peaks, how congestion cuts productivity, what each trip length earns per minute, and a tipping anomaly worth auditing.">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function () { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); })();</script>
+</head>
+<body class="case">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><span class="mono">SD</span> Stephen Drani</a>
+    <nav>
+      <a href="../#work">Work</a>
+      <a href="../#skills">Skills</a>
+      <a href="../#about">About</a>
+      <a href="../#contact">Contact</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap case-hero">
+    <a class="back" href="../#work">← All case studies</a>
+    <p class="role-tag">Operations Analyst</p>
+    <h1>NYC taxi operations: when to drive, what pays, who tips</h1>
+    <p class="lede">Cleaned 6,286 NYC taxi trips and turned them into a fleet-scheduling view: when demand peaks, how congestion cuts productivity, what each trip length earns per minute, and a tipping anomaly worth auditing.</p>
+    <ul class="tool-chips"><li>Python</li><li>pandas</li><li>SciPy</li><li>SQL (SQLite)</li><li>Looker Studio</li></ul>
+    <div class="kpis"><div class="kpi"><b>30%</b><span>Share of trips between 17:00 and 22:00</span></div><div class="kpi"><b>17 → 9</b><span>Median mph from 05:00 to 16:00</span></div><div class="kpi"><b>46%</b><span>Green-cab card trips recording a $0 tip (yellow: 5%)</span></div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>The problem</h2>
+      <p>A taxi fleet operator wanted to schedule drivers better and understand productivity. When to put cars on the road, how much traffic costs, and what drives tips.</p>
+      <h2>The data</h2>
+      <p>6,433 yellow and green taxi trips from March 2019, a sample of NYC Taxi &amp; Limousine Commission trip records with zone names. <a href="https://github.com/mwaskom/seaborn-data">Source ↗</a></p>
+      <h2>Approach</h2>
+      <ol class="steps"><li><span class="step-n">1</span><div><h4>Clean</h4><p>Derived duration and speed, and removed 147 bad records (zero distance, impossible times, missing zones)</p></div></li><li><span class="step-n">2</span><div><h4>Engineer</h4><p>Hour, weekday, distance band, fare per mile, earnings per minute and card-only tip %</p></div></li><li><span class="step-n">3</span><div><h4>Analyze</h4><p>Demand heatmap, speed curve, unit economics, and Kruskal-Wallis and Mann-Whitney tests</p></div></li><li><span class="step-n">4</span><div><h4>Communicate</h4><p>Notebook, SQL, Looker Studio guide and a 9-slide deck</p></div></li></ol>
+    </div>
+    <aside class="case-side">
+      <h3>Deliverables</h3>
+      <div class="side-links"><a class="btn primary" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/operations-nyc-taxi/analysis.ipynb">Notebook</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/operations-nyc-taxi/sql/analysis_queries.sql">SQL queries</a><a class="btn" href="../operations-nyc-taxi/presentation.pptx">Slide deck (PPTX)</a><a class="btn" href="https://github.com/worldwarwater/Data-Analytics.github.io/blob/main/operations-nyc-taxi/LOOKER_STUDIO_GUIDE.md">Looker Studio guide</a></div>
+      <h3>Limitations</h3>
+      <p class="note">This is an approximately 6,400-trip sample of one month (March 2019), so it supports rates and patterns, not fleet sizing.</p>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>Explore the data</h2>
+    <div class="panel"><div class="viz">
+        <div class="viz-head">
+          <div class="seg" role="tablist" data-chart="ops">
+            <button class="active" data-view="speed">Speed by hour</button>
+            <button data-view="share">Demand by hour</button>
+            <button data-view="notip">No-tip card trips</button>
+          </div>
+        </div>
+        <div class="canvas-box"><canvas id="ops-chart" aria-label="Taxi operations chart" role="img"></canvas></div>
+</div></div>
+  </section>
+
+  <section class="wrap case-grid">
+    <div class="case-main">
+      <h2>Key findings</h2>
+      <ul class="findings"><li><strong>Demand peaks in the evening.</strong> 17:00–22:00 carries 30% of trips, and 18:00 is the busiest hour.</li><li><strong>Congestion halves speed.</strong> 17 mph at 05:00 against under 9 mph at 16:00. A 2-mile trip takes 15 minutes on weekday daytime, against 9 overnight.</li><li><strong>Short trips are the most productive.</strong> Under a mile earns about $1.66 a minute, against about $1.00 for 2–5 miles.</li><li><strong>Tips need careful reporting.</strong> Cash tips aren't recorded. Card riders tip a median of 25.6%, but 46% of green-cab card trips show $0.</li></ul>
+      
+    </div>
+    <aside class="case-side recs">
+      <h3>Recommendations</h3>
+      <ol><li>Concentrate shifts between 16:00 and 22:00, and thin the overnight fleet outside weekends.</li><li>Use time-of-day ETAs and report earnings per hour, not just per trip.</li><li>Audit green-cab payment terminals before concluding that riders tip less.</li></ol>
+    </aside>
+  </section>
+
+  <section class="wrap">
+    <h2>From the analysis</h2>
+    <div class="gallery"><figure><img src="../operations-nyc-taxi/charts/01_demand_heatmap.png" alt="demand heatmap chart" loading="lazy"></figure><figure><img src="../operations-nyc-taxi/charts/03_fare_by_distance.png" alt="fare by distance chart" loading="lazy"></figure></div>
+  </section>
+
+  <nav class="wrap pager" aria-label="More case studies">
+    <a href="canada-emissions-target.html"><span>← Previous</span>Is Canada on track for its 2030 emissions target?</a>
+    <a href="marketing-segmentation-roi.html" class="next"><span>Next →</span>Marketing campaign segmentation &amp; ROI</a>
+  </nav>
+</main>
+<footer class="wrap footer">
+  <p>© Stephen Drani · Charts are drawn from the project datasets in <a href="https://github.com/worldwarwater/Data-Analytics.github.io">this repository</a>.</p>
+</footer>
+<script src="../assets/vendor/chart.umd.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
