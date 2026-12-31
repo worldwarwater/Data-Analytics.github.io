@@ -2,7 +2,7 @@
 
 **Author:** Stephen Drani
 **Tools:** Python (Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn), Looker Studio
-**Dataset:** IBM Telco Customer Churn — 7,043 customers, 21 features
+**Dataset:** [IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d) — 7,043 customers, 21 columns
 
 ## Business Question
 
@@ -14,32 +14,34 @@ This project walks through the full data analyst pipeline: data cleaning, explor
 
 ## Key Findings
 
-**1. Month-to-month contracts are the #1 churn driver.** These customers churn at 42%, compared to 17% for one-year and 9% for two-year contracts. Moving 10% of month-to-month customers onto annual contracts would keep about 100 more customers, worth roughly $6.5K/month in revenue (assuming they take on the one-year churn rate and keep the month-to-month average bill of $65.69).
+**1. Month-to-month contracts show the highest churn.** These customers churn at 43%, compared to 11% for one-year and 3% for two-year contracts. Moving 10% of month-to-month customers onto annual contracts would keep about 120 more customers, worth roughly $8.1K/month in revenue, if they took on the one-year churn rate and kept the month-to-month average bill of $66.40. Customers who choose annual contracts may already be more loyal, so test this before relying on it.
 
-**2. The first two years carry the most risk.** Customers with 0–24 months of tenure churn at 36–37%, versus 21–23% after that. This points to a need for a strong onboarding and early-retention program.
+**2. The first year carries the most risk.** Customers with 0–12 months of tenure churn at 47%, falling to 29% in year 2, 20% in years 3–4 and 10% after that. This points to a need for a strong onboarding and early-retention program.
 
-**3. Fiber optic customers churn more than DSL** (33% vs 27%), despite fiber being the premium service. This suggests a pricing/value mismatch rather than a quality problem.
+**3. Fiber optic customers churn more than DSL** (42% vs 19%), despite fiber being the premium service. The data can't say whether price, quality or competition is the cause.
 
-**4. Churned customers pay more.** Their average monthly bill is $69.14, versus $64.42 for customers who stayed.
+**4. Churned customers pay more.** Their average monthly bill is $74.44, versus $61.27 for customers who stayed.
 
-**5. Payment method and number of add-on services matter little.** Churn varies only between 27.5% and 31.9% across payment methods, and customers with more add-on services do not churn less. Contract and tenure are where retention effort should go.
+**5. Electronic check payers churn at 45%**, against 15–19% for other payment methods.
+
+**6. More services means less churn, but only past three.** Churn peaks at 45% for customers with three services and falls to 5% for those with all nine.
 
 ## Visualizations
 
 | Chart | Insight |
 |-------|---------|
-| ![Churn Distribution](charts/01_churn_distribution.png) | 29.4% of customers churned |
-| ![Churn by Contract](charts/02_churn_by_contract.png) | Month-to-month = 42% churn |
-| ![Churn by Tenure](charts/03_churn_by_tenure.png) | First two years churn most |
+| ![Churn Distribution](charts/01_churn_distribution.png) | 26.5% of customers churned |
+| ![Churn by Contract](charts/02_churn_by_contract.png) | Month-to-month = 43% churn |
+| ![Churn by Tenure](charts/03_churn_by_tenure.png) | First year churns most |
 | ![Monthly Charges](charts/04_monthly_charges_dist.png) | Churned customers pay more |
 | ![Internet Service](charts/05_churn_by_internet.png) | Fiber optic churn is highest |
-| ![Payment Method](charts/06_churn_by_payment.png) | Payment method has little effect |
+| ![Payment Method](charts/06_churn_by_payment.png) | Electronic check payers churn most |
 | ![Correlation Matrix](charts/07_correlation_heatmap.png) | Feature relationships |
-| ![Services vs Churn](charts/08_services_vs_churn.png) | More services does not mean less churn |
+| ![Services vs Churn](charts/08_services_vs_churn.png) | Churn falls past three services |
 
 ## Prediction Model
 
-A **logistic regression model** predicts which customers are likely to churn, achieving a ROC-AUC of ~0.74. Each customer is assigned a churn probability score and segmented into Low / Medium / High risk groups.
+A **logistic regression model** predicts which customers are likely to churn, achieving a ROC-AUC of ~0.84. At the default 0.5 cutoff it catches 54% of churners, and 64% of the customers it flags do churn. Each customer is assigned a churn probability score and segmented into Low / Medium / High risk groups.
 
 To run the model (requires scikit-learn):
 ```bash
@@ -61,6 +63,7 @@ The interactive dashboard includes KPI cards (total customers, churn rate, reven
 customer-churn-analysis/
 ├── churn_analysis.py          # Full analysis pipeline
 ├── telco_churn_raw.csv        # Raw dataset (7,043 rows)
+├── churn_dashboard_data.csv   # Scored customers, the Looker Studio source
 ├── churn_analysis.ipynb       # Notebook version of the analysis
 ├── requirements.txt           # Python dependencies
 ├── README.md                  # This file
@@ -72,7 +75,10 @@ customer-churn-analysis/
     ├── 05_churn_by_internet.png
     ├── 06_churn_by_payment.png
     ├── 07_correlation_heatmap.png
-    └── 08_services_vs_churn.png
+    ├── 08_services_vs_churn.png
+    ├── 09_confusion_matrix.png
+    ├── 10_roc_curve.png
+    └── 11_feature_importance.png
 ```
 
 ## How to Run

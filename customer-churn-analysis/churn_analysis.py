@@ -1,7 +1,8 @@
 """
 Customer Churn Analysis & Prediction
 Author: Stephen Drani
-Dataset: IBM Telco Customer Churn (7,043 customers, 21 features)
+Dataset: IBM Telco Customer Churn (7,043 customers, 21 columns)
+Source: https://github.com/IBM/telco-customer-churn-on-icp4d
 Tools: Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn
 Goal: Identify churn drivers, predict at-risk customers, and provide
       actionable retention recommendations for business stakeholders.
@@ -34,7 +35,7 @@ print(f"Raw dataset: {df.shape[0]:,} rows × {df.shape[1]} columns")
 df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
 missing_tc = df["TotalCharges"].isna().sum()
 print(f"Missing TotalCharges (new customers with tenure=0): {missing_tc}")
-df["TotalCharges"].fillna(0, inplace=True)
+df["TotalCharges"] = df["TotalCharges"].fillna(0)
 
 # Create derived features
 df["tenure_group"] = pd.cut(df["tenure"], bins=[0, 12, 24, 48, 72],
@@ -236,7 +237,7 @@ try:
     df_model = df[feature_cols + ["churn_flag"]].copy()
 
     # Encode categorical variables
-    cat_cols = df_model.select_dtypes(include="object").columns
+    cat_cols = df_model.select_dtypes(exclude="number").columns
     le_dict = {}
     for col in cat_cols:
         le = LabelEncoder()
@@ -346,37 +347,37 @@ print("=" * 60)
 print("""
 KEY FINDINGS:
 ─────────────
-1. MONTH-TO-MONTH CONTRACTS are the #1 churn driver
-   → These customers churn at ~2-3x the rate of annual contracts
+1. MONTH-TO-MONTH CONTRACTS show the highest churn: 43%
+   → One-year contracts churn at 11% and two-year contracts at 3%
 
-2. FIRST 12 MONTHS are critical
-   → New customers churn at the highest rate; retention drops significantly after year 1
+2. THE FIRST 12 MONTHS carry the most risk: 47% churn
+   → Falls to 29% in year 2, 20% in years 3-4 and 10% after that
 
-3. FIBER OPTIC customers churn more than DSL
-   → Likely a pricing/value perception issue, not a quality issue
+3. FIBER OPTIC customers churn at 42%, against 19% for DSL
+   → The data can't say whether price, quality or competition is the cause
 
-4. ELECTRONIC CHECK payers churn most
-   → Less "sticky" payment method; auto-pay reduces churn
+4. ELECTRONIC CHECK payers churn at 45%, against 15-19% for other methods
 
-5. HIGHER MONTHLY CHARGES correlate with higher churn
-   → Customers paying more need to perceive more value
+5. CHURNED CUSTOMERS PAY MORE: $74.44 a month on average, against $61.27
+
+6. MORE SERVICES, LESS CHURN, but only past three services
+   → Churn peaks at 45% with three services and falls to 5% with all nine
+
+These are associations. They don't prove that changing a contract or a
+payment method would by itself keep a customer.
 
 RECOMMENDATIONS:
 ────────────────
-1. OFFER INCENTIVES to convert month-to-month → annual contracts
-   (e.g., 15% discount for 1-year commitment)
+1. TEST AN INCENTIVE to move month-to-month customers to annual contracts
 
-2. CREATE A 90-DAY ONBOARDING PROGRAM for new customers
-   to reduce early-stage churn
+2. BUILD A FIRST-YEAR ONBOARDING PROGRAM, where churn is highest
 
-3. REVIEW FIBER OPTIC PRICING — may need value-adds or
-   price adjustments to match customer expectations
+3. INVESTIGATE FIBER CHURN with exit surveys before changing prices
 
-4. ENCOURAGE AUTO-PAY enrollment with a small discount
-   ($2-5/mo) to increase payment stickiness
+4. TEST AN AUTO-PAY DISCOUNT for electronic check payers
 
-5. BUNDLE SERVICES — customers with 4+ services churn less;
-   create attractive bundle packages
+5. TEST SECURITY AND TECH SUPPORT ADD-ONS: internet customers who have them
+   churn at about 15%, against about 42% for those who don't
 """)
 
 # ============================================================

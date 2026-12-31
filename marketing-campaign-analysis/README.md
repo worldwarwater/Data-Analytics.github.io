@@ -1,7 +1,7 @@
 # Marketing Campaign Segmentation & ROI Analysis
 
 ## Overview
-End-to-end marketing analytics project analyzing 2,240 customers to identify high-value segments using RFM analysis and K-Means clustering, measure campaign ROI across channels, and validate findings with statistical tests. Built to demonstrate mid-level data analyst competencies in segmentation, predictive targeting, and data-driven budget optimization.
+End-to-end marketing analytics project analyzing 2,240 customers to identify high-value segments using RFM analysis and K-Means clustering, measure campaign ROI across channels, and validate findings with statistical tests. Covers segmentation, campaign targeting and budget allocation.
 
 ## Dataset
 **Source:** [Kaggle — Marketing Campaign Dataset](https://www.kaggle.com/datasets/jackdaoud/marketing-data)
@@ -25,8 +25,7 @@ marketing-campaign-analysis/
 ├── sql/
 │   └── analysis_queries.sql          # 10 SQL queries (CTEs, window functions)
 ├── visualizations/           # Saved charts (.png)
-├── report/                   # Executive summary & statistical results
-├── Looker_Studio_Dashboard_Guide.docx  # Step-by-step Looker Studio setup guide
+├── report/                   # Statistical results
 └── README.md
 ```
 
@@ -89,8 +88,6 @@ Explore the data interactively with filters by RFM segment, cluster, and educati
 2. **Customer Segmentation** — Average spending by RFM segment, cluster profiles table
 3. **Campaign Performance** — Acceptance rates, channel performance by segment, ROI by channel
 4. **Statistical Insights** — Test results summary, income vs. spending scatter plot, responder comparison
-
-See `Looker_Studio_Dashboard_Guide.docx` for a complete step-by-step setup guide.
 
 ## Tools & Technologies
 Python 3.x | Pandas | NumPy | Scikit-learn | SciPy | Matplotlib | Seaborn | SQLite | Looker Studio | Jupyter Notebook

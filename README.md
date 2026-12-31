@@ -70,9 +70,9 @@ Built an end-to-end data pipeline analyzing 2,500 synthetic data-role job postin
 
 ### Customer Churn Analysis & Prediction | Python, Scikit-learn, Looker Studio
 
-Analyzed 7,043 telecom customers to identify churn drivers and built a logistic regression model (ROC-AUC ~0.74) to predict at-risk customers. Engineered features from contract type, tenure, payment method, and service bundles. Created an interactive Looker Studio dashboard for stakeholder exploration.
+Analyzed 7,043 telecom customers to identify churn drivers and built a logistic regression model (ROC-AUC ~0.84) to predict at-risk customers. Engineered features from contract type, tenure, payment method, and service bundles. Created an interactive Looker Studio dashboard for stakeholder exploration.
 
-**Key Finding:** Month-to-month contracts churn at 42% versus 17% for one-year contracts. Moving 10% of them to annual contracts would retain about $6.5K/month in revenue.
+**Key Finding:** Month-to-month contracts churn at 43% versus 11% for one-year contracts. If moving 10% of them to annual contracts brought their churn down to the one-year rate, it would retain about $8.1K/month in revenue.
 
 [View Code](customer-churn-analysis/) | [View Dashboard](https://lookerstudio.google.com/s/ra8vaWVRUzQ)
 
